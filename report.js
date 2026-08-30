@@ -17,6 +17,7 @@ const ExcelJS = require("exceljs");
         });
 
         console.log("Logging in...");
+//await page.waitForTimeout(30000);
 
        // await page.fill("#username", "POC.Isaac");
        // await page.fill("#password", "Issac..100");
@@ -29,9 +30,17 @@ const ExcelJS = require("exceljs");
 	 //await page.getByText('Verify you are human').click();
      await page.locator('#btLogin').click();
 	
+	await page.waitForTimeout(9000);
+
 	
-	
-       // await page.waitForLoadState("networkidle");
+         await page.goto("https://awsproperty.poc-system.com/pocreport.aspx", {
+             waitUntil: "domcontentloaded",
+    timeout: 600000
+        });
+
+
+await page.waitForTimeout(90000);
+
 
         console.log("Dashboard loaded.");
 
@@ -62,31 +71,40 @@ const ExcelJS = require("exceljs");
 		
 		
 
+const exportButton = page.locator("#ext-comp-1006");
 
-const exportButton = page.locator("#ext-gen58");
+console.log("Export button count:", await exportButton.count());
 
-console.log(await exportButton.evaluate(el => el.outerHTML));
+console.log(
+    "Export HTML:",
+    await exportButton.evaluate(el => el.innerHTML)
+);
+
+page.on("request", request => {
+    console.log("REQUEST:", request.method(), request.url());
+});
+
+page.on("response", response => {
+    console.log(
+        "RESPONSE:",
+        response.status(),
+        response.url(),
+        response.headers()["content-type"]
+    );
+});
+
+
+
+
+console.log("Clicking export...");
 
 await exportButton.click();
 
-console.log("Clicked export button");
+console.log("Export clicked.");
 
+await page.waitForTimeout(5000);
 
-
-
-
-const downloadPromise = page.waitForEvent("download");
-
-await page.locator("#ext-gen58").click();
-
-const download = await downloadPromise;
-
-const fileName = download.suggestedFilename();
-const savePath = path.join(process.cwd(), fileName);
-
-await download.saveAs(savePath);
-
-console.log(`File saved to: ${savePath}`);
+console.log("Current URL:", page.url());
 
 
 
