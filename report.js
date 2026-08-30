@@ -1,6 +1,6 @@
 const { chromium } = require("playwright");
 const ExcelJS = require("exceljs");
-
+const path = require("path");
 (async () => {
     const browser = await chromium.launch({
         headless: true
@@ -39,7 +39,7 @@ const ExcelJS = require("exceljs");
         });
 
 
-await page.waitForTimeout(90000);
+await page.waitForTimeout(10000);
 
 
         console.log("Dashboard loaded.");
@@ -50,61 +50,29 @@ await page.waitForTimeout(90000);
             fullPage: true
         });
 
-        // Example:
-        // const rows = await page.locator("#myTable tbody tr").evaluateAll(...)
-
-        const workbook = new ExcelJS.Workbook();
-
-        const sheet = workbook.addWorksheet("Dashboard");
-
-        sheet.addRow(["Test", "Value"]);
-        sheet.addRow(["Generated", new Date().toISOString()]);
-
-        await workbook.xlsx.writeFile("Daily Dashboard Report.xlsx");
-
-        console.log("Excel created.");
+        
 		
 		
 		
-		
-		
-		
-		
+		const downloadPromise = page.waitForEvent("download");
 
-const exportButton = page.locator("#ext-comp-1006");
-
-console.log("Export button count:", await exportButton.count());
-
-console.log(
-    "Export HTML:",
-    await exportButton.evaluate(el => el.innerHTML)
-);
-
-page.on("request", request => {
-    console.log("REQUEST:", request.method(), request.url());
-});
-
-page.on("response", response => {
-    console.log(
-        "RESPONSE:",
-        response.status(),
-        response.url(),
-        response.headers()["content-type"]
-    );
-});
-
-
-
-
-console.log("Clicking export...");
-
-await exportButton.click();
+await page.locator("#tbExportLogToExcel button").click();
 
 console.log("Export clicked.");
 
-await page.waitForTimeout(5000);
+const download = await downloadPromise;
 
-console.log("Current URL:", page.url());
+const fileName = download.suggestedFilename();
+const savePath = path.join(process.cwd(), fileName);
+
+await download.saveAs(savePath);
+
+console.log(`File saved to: ${savePath}`);
+		
+		
+		
+
+ 
 
 
 
