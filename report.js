@@ -54,6 +54,46 @@ const ExcelJS = require("exceljs");
         await workbook.xlsx.writeFile("Daily Dashboard Report.xlsx");
 
         console.log("Excel created.");
+		
+		
+		
+		
+		
+		
+		
+
+
+const exportButton = page.locator("#ext-gen58");
+
+console.log(await exportButton.evaluate(el => el.outerHTML));
+
+await exportButton.click();
+
+console.log("Clicked export button");
+
+
+
+
+
+const downloadPromise = page.waitForEvent("download");
+
+await page.locator("#ext-gen58").click();
+
+const download = await downloadPromise;
+
+const fileName = download.suggestedFilename();
+const savePath = path.join(process.cwd(), fileName);
+
+await download.saveAs(savePath);
+
+console.log(`File saved to: ${savePath}`);
+
+
+
+
+		
+		
+		
 
     } catch (error) {
         console.error(error);
