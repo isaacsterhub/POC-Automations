@@ -1,0 +1,12 @@
+{
+  "name": "daily-dashboard-report",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "report": "node report.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "playwright": "^1.62.1"
+  }
+}
