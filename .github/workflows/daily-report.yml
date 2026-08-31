@@ -13,6 +13,24 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        
+        
+        - name: DEBUG - show commit and report.js
+  run: |
+    echo "Commit:"
+    git rev-parse HEAD
+
+    echo "Branch:"
+    git branch --show-current
+
+    echo "Report.js email section:"
+    grep -n "File XXX\|File saved\|EMAIL\|sendMail" report.js || true
+    
+    
+    
+    
+    
+    
 
       - name: Setup Node
         uses: actions/setup-node@v4
