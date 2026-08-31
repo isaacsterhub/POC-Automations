@@ -1,7 +1,8 @@
 const { chromium } = require("playwright");
 const ExcelJS = require("exceljs");
-const nodemailer = require("nodemailer");
 const path = require("path");
+const nodemailer = require("nodemailer");
+
 (async () => {
     const browser = await chromium.launch({
         headless: true
