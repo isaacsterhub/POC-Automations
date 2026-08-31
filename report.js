@@ -69,12 +69,16 @@ const savePath = path.join(process.cwd(), fileName);
 
 await download.saveAs(savePath);
 
-console.log(`File saved to: ${savePath}`);
+console.log(`File XXX saved to: ${savePath}`);
 			
-// ===============================
-// SEND EMAIL
-// ===============================
-console.log(` Trying to send email1`);
+console.log("========== EMAIL SECTION START ==========");
+console.log("Node version:", process.version);
+console.log("Current directory:", process.cwd());
+console.log("Email code reached!");
+
+const nodemailer = require("nodemailer");
+
+console.log("Nodemailer loaded!");
 
 const transporter = nodemailer.createTransport({
     host: "smtp.office365.com",
