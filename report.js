@@ -75,16 +75,33 @@ console.log(`File saved to: ${savePath}`);
 // SEND EMAIL
 // ===============================
 console.log(` Trying to send email1`);
+
 const transporter = nodemailer.createTransport({
     host: "smtp.office365.com",
     port: 587,
     secure: false,
+    requireTLS: true,
+
     auth: {
-        user: "technical@poc-system.com",
+         user: "technical@poc-system.com",
         pass: "Kor71686"
-    }
+    },
+
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 30000,
+
+    logger: true,
+    debug: true
 });
+
+
+
 console.log(` Trying to send email`);
+await transporter.verify();
+
+console.log("SMTP connection successful.");
+
 await transporter.sendMail({
     from: '"P.O.C Property1" <technical@poc-system.com>',
     to: [
