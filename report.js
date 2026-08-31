@@ -73,7 +73,7 @@ console.log(`File saved to: ${savePath}`);
 // ===============================
 // SEND EMAIL
 // ===============================
-
+console.log(` Trying to send email1`);
 const transporter = nodemailer.createTransport({
     host: "smtp.office365.com",
     port: 587,
