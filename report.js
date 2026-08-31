@@ -2,6 +2,7 @@ const { chromium } = require("playwright");
 const ExcelJS = require("exceljs");
 const path = require("path");
 const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 
 (async () => {
     const browser = await chromium.launch({
@@ -75,45 +76,13 @@ console.log("========== EMAIL SECTION START ==========");
 console.log("Node version:", process.version);
 console.log("Current directory:", process.cwd());
 console.log("Email code reached!");
-
-const nodemailer = require("nodemailer");
-
-console.log("Nodemailer loaded!");
-
-const transporter = nodemailer.createTransport({
-    host: "smtp.office365.com",
-    port: 587,
-    secure: false,
-    requireTLS: true,
-
-    auth: {
-         user: "technical@poc-system.com",
-        pass: "Kor71686"
-    },
-
-    connectionTimeout: 15000,
-    greetingTimeout: 15000,
-    socketTimeout: 30000,
-
-    logger: true,
-    debug: true
-});
-
-
-
-console.log(` Trying to send email`);
-await transporter.verify();
-
-console.log("SMTP connection successful.");
-
-await transporter.sendMail({
-    from: '"P.O.C Property1" <technical@poc-system.com>',
+const { data, error } = await resend.emails.send({
+    from: "POC Dashboard <onboarding@resend.dev>",
     to: [
-        "chovav@poc-system.com",
+       
         "Isaac@poc-system.com",
         "Tamar@poc-system.com",
-		"David@poc-system.com",
-		"offir@poc-system.com"		
+        "David@poc-system.com"
     ],
     subject: "Daily Property1 Dashboard Report",
     text: "The daily Property1 dashboard report is attached.",
@@ -125,9 +94,12 @@ await transporter.sendMail({
     ]
 });
 
-console.log("Email sent successfully.");
+if (error) {
+    console.error("Email failed:", error);
+    throw new Error(error.message);
+}
 
-
+console.log("Email sent:", data);
 
 		
 		
