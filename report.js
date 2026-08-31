@@ -1,5 +1,6 @@
 const { chromium } = require("playwright");
 const ExcelJS = require("exceljs");
+const nodemailer = require("nodemailer");
 const path = require("path");
 (async () => {
     const browser = await chromium.launch({
@@ -68,12 +69,40 @@ const savePath = path.join(process.cwd(), fileName);
 await download.saveAs(savePath);
 
 console.log(`File saved to: ${savePath}`);
-		
-		
-		
+			
+// ===============================
+// SEND EMAIL
+// ===============================
 
- 
+const transporter = nodemailer.createTransport({
+    host: "smtp.office365.com",
+    port: 587,
+    secure: false,
+    auth: {
+        user: "technical@poc-system.com",
+        pass: "Kor71686"
+    }
+});
 
+await transporter.sendMail({
+    from: '"P.O.C Property1" <technical@poc-system.com>',
+    to: [
+        "chovav@poc-system.com",
+        "Isaac@poc-system.com",
+        "Tamar@poc-system.com",
+		"David@poc-system.com"		
+    ],
+    subject: "Daily Property1 Dashboard Report",
+    text: "The daily Property1 dashboard report is attached.",
+    attachments: [
+        {
+            filename: fileName,
+            path: savePath
+        }
+    ]
+});
+
+console.log("Email sent successfully.");
 
 
 

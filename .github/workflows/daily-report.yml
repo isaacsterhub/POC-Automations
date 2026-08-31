@@ -33,8 +33,4 @@ jobs:
           DASHBOARD_USERNAME: ${{ secrets.DASHBOARD_USERNAME }}
           DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
 
-      - name: Save Excel report
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-dashboard-report
-          path: "*.xlsx"
+     
