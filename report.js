@@ -52,9 +52,6 @@ await page.waitForTimeout(10000);
             fullPage: true
         });
 
-        
-		
-		
 		
 		const downloadPromise = page.waitForEvent("download");
 
@@ -87,9 +84,9 @@ const transporter = nodemailer.createTransport({
     requireTLS: true,
 
     auth: {
-         user: "technical@poc-system.com",
-        pass: "Kor71686"
-    },
+    user: process.env.SMTP_USERNAME,
+    pass: process.env.SMTP_PASSWORD
+},
 
     connectionTimeout: 15000,
     greetingTimeout: 15000,
@@ -108,12 +105,12 @@ console.log("SMTP connection successful.");
 
 await transporter.sendMail({
     from: '"P.O.C Property1" <technical@poc-system.com>',
-    to: [
-        "chovav@poc-system.com",
+    to: [        
         "Isaac@poc-system.com",
         "Tamar@poc-system.com",
-		"David@poc-system.com",
-		"offir@poc-system.com"		
+		"David@poc-system.com"
+		//,
+		//"offir@poc-system.com"		
     ],
     subject: "Daily Property1 Dashboard Report",
     text: "The daily Property1 dashboard report is attached.",
@@ -128,10 +125,6 @@ await transporter.sendMail({
 console.log("Email sent successfully.");
 
 
-
-		
-		
-		
 
     } catch (error) {
         console.error(error);
