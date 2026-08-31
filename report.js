@@ -112,7 +112,10 @@ await transporter.sendMail({
         "chovav@poc-system.com",
         "Isaac@poc-system.com",
         "Tamar@poc-system.com",
-		"David@poc-system.com"		
+		"David@poc-system.com",
+		"offir@poc-system.com",
+		"OphirW@poc-system.com"
+
     ],
     subject: "Daily Property1 Dashboard Report",
     text: "The daily Property1 dashboard report is attached.",
