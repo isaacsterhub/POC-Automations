@@ -83,7 +83,7 @@ const transporter = nodemailer.createTransport({
         pass: "Kor71686"
     }
 });
-
+console.log(` Trying to send email`);
 await transporter.sendMail({
     from: '"P.O.C Property1" <technical@poc-system.com>',
     to: [
