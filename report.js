@@ -31,7 +31,7 @@ const fs = require("fs");
 	
 	await page.waitForTimeout(9000);
 	
-         await page.goto("https://property1.poc-system.com/pocreport.aspx", {
+         await page.goto("https://awsproperty.poc-system.com/pocreport.aspx", {
              waitUntil: "domcontentloaded",    timeout: 600000
         });
 
