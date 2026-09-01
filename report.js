@@ -3,7 +3,7 @@ const ExcelJS = require("exceljs");
 const path = require("path");
 const nodemailer = require("nodemailer");
 const { Resend } = require("resend");
-const resend = new Resend(process.env.RESEND_KEY);
+const resend = new Resend(process.env.RESEND_KEY); // safe
 const fs = require("fs");
 
 (async () => {
